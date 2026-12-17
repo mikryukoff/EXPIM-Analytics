@@ -1,0 +1,12 @@
+name: ${COMPOSE_PROJECT_NAME:-expim-test}
+
+services:
+  backend:
+    build: .
+    ports:
+      - "127.0.0.1:8010:8000"
+    volumes:
+      - app_data:/app/data
+
+volumes:
+  app_data:

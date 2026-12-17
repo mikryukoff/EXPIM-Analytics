@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EXPIM Analytics</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside>
+    <a href="#overview" class="brand"><img src="/mark.svg" width="36" height="36" alt="">
+      <span>EXPIM<small>Analytics</small></span></a>
+    <nav aria-label="Разделы">
+      <a href="#overview" data-icon="grid">Обзор</a>
+      <a href="#sales" data-icon="cart">Продажи</a>
+      <a href="#receipts" data-icon="inbox">Поступления</a>
+      <a href="#stock" data-icon="box">Остатки</a>
+    </nav>
+    <button id="help" data-icon="help">Как считаем</button>
+  </aside>
+  <main>
+    <header>
+      <h1>Обзор</h1>
+      <button id="period" data-icon="calendar"><span>Весь период</span></button>
+      <button id="add" class="primary" data-icon="plus" disabled>Добавить операцию</button>
+    </header>
+    <div id="content" aria-live="polite">Загружаем данные…</div>
+  </main>
+
+  <dialog id="dates" aria-labelledby="period-title">
+    <h2 id="period-title">Отчётный период</h2>
+    <form>
+      <div class="fields">
+        <label>С<input type="date" name="start" min="2000-01-01" max="2100-12-31"></label>
+        <label>По включительно<input type="date" name="end" min="2000-01-01" max="2100-12-31"></label>
+      </div>
+      <p class="muted">Оставьте границу пустой, чтобы не ограничивать период с этой стороны.</p>
+      <footer><button type="button" id="all">Весь период</button>
+        <button class="primary">Применить</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="entry" aria-labelledby="entry-title">
+    <h2 id="entry-title">Добавить операцию</h2>
+    <form>
+      <div class="switch">
+        <label><input type="radio" name="kind" value="receipt">Поступление</label>
+        <label><input type="radio" name="kind" value="sale" checked>Продажа</label>
+      </div>
+      <div class="fields">
+        <label>Дата<input type="date" name="date" min="2000-01-01" max="2100-12-31" required></label>
+        <label>Товар<select name="product_id" required></select></label>
+        <label class="wide sale">Маркетплейс<select name="marketplace" required></select></label>
+        <label>Количество, шт.<input type="number" name="qty" min="1" max="10000" step="1" value="1" required></label>
+        <label><span id="price-label">Цена продажи, ₽/шт.</span><input name="price_kop" inputmode="decimal" placeholder="0,00" required></label>
+      </div>
+      <fieldset class="sale">
+        <legend>Расходы на всю продажу, ₽</legend>
+        <div class="fields">
+          <label>Комиссия<input name="commission" inputmode="decimal" value="0" required></label>
+          <label>Логистика<input name="logistics" inputmode="decimal" value="0" required></label>
+          <label>Реклама<input name="ads" inputmode="decimal" value="0" required></label>
+        </div>
+      </fieldset>
+      <p role="alert" id="failure"></p>
+      <footer><button type="button" id="cancel">Отмена</button>
+        <button type="submit" class="primary">Сохранить</button></footer>
+    </form>
+  </dialog>
+  <dialog id="details" aria-labelledby="title"><div id="body"></div></dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>
