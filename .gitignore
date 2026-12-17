@@ -22,6 +22,7 @@ logs/
 .mypy_cache/
 .coverage*
 .sema/
+.agents/
 
 # Local Codex MCP configuration (machine-specific paths)
 .codex/config.toml
