@@ -1,5 +1,6 @@
 -- :start включительно, :end исключительно. Обе границы в UTC.
 -- Каждая ветвь даёт отдельный вклад. Расходы не размножаются по партиям.
+-- В MVP таблицы возвратов пусты. Ветви возвратов оставлены для расширения.
 WITH movements(sale_id, revenue, cost, expense) AS (
     SELECT id, qty * unit_price_kop, 0, 0
     FROM sales WHERE sold_at >= :start AND sold_at < :end

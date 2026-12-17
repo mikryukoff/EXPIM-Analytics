@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS expenses (
     UNIQUE (source, external_id)
 ) STRICT;
 
+-- Резерв для будущей реализации возвратов. В MVP записи не создаются.
 CREATE TABLE IF NOT EXISTS sale_returns (
     id INTEGER PRIMARY KEY,
     sale_id INTEGER NOT NULL REFERENCES sales(id),
@@ -68,6 +69,7 @@ CREATE TABLE IF NOT EXISTS sale_allocations (
     PRIMARY KEY (sale_id, receipt_id)
 ) STRICT;
 
+-- Резерв для восстановления партий при возвратах.
 CREATE TABLE IF NOT EXISTS return_allocations (
     return_id INTEGER NOT NULL REFERENCES sale_returns(id),
     receipt_id INTEGER NOT NULL REFERENCES receipts(id),

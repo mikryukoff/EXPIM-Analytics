@@ -22,3 +22,9 @@ logs/
 .mypy_cache/
 .coverage*
 .sema/
+
+# Local Codex MCP configuration (machine-specific paths)
+.codex/config.toml
+
+# Submission archive
+EXPIM_Analytics_Mikryukov_Denis.zip
